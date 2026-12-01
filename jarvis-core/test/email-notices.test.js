@@ -36,7 +36,7 @@ test("administrative deadline retains structured evidence without retaining the 
   assert.equal(notice.noticeClass, "administrative_deadline");
   assert.equal(notice.attentionClass, "administrative_review");
   assert.equal(notice.dueUnix, dueUnix);
-  assert.equal(notice.senderDomain, "vu.lt");
+  assert.equal(notice.senderDomain, "vu-lt.example.test");
   assert.equal(notice.contentTrust, "untrusted");
   assert.equal(notice.instructionAuthority, "none");
   assert.equal(notice.reviewState, "needs_review");

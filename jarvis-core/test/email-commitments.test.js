@@ -39,7 +39,7 @@ test("normalizes a source-grounded deadline without retaining the email body or 
   assert.equal(commitment.reviewState, "needs_review");
   assert.equal(commitment.taskCreated, false);
   assert.equal(commitment.externalWriteAuthorized, false);
-  assert.equal(commitment.senderDomain, "vu.lt");
+  assert.equal(commitment.senderDomain, "vu-lt.example.test");
   assert.equal(typeof commitment.senderAddressHash, "string");
   assert.equal(typeof commitment.evidenceHash, "string");
   assert.equal(typeof commitment.sourceBodyHash, "string");
