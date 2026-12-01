@@ -1,0 +1,17 @@
+{
+  "name": "vu-moodle-connector",
+  "version": "0.1.12",
+  "description": "Read-only MCP connector for Vilnius University Moodle",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/moodle-client.js && node --check src/capabilities.js && node --check src/candidate-surfaces.js && node --check src/surface-audit.js && node scripts/validate-plugin.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.5.4"
+  }
+}

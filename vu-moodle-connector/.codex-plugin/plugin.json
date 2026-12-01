@@ -1,0 +1,28 @@
+{
+  "name": "vu-moodle",
+  "version": "0.1.12",
+  "description": "Read-only access to VU Moodle courses, changes, completion, assignments, quizzes, grades, deadlines, announcements, and files.",
+  "author": {
+    "name": "Jarvis Personal Core"
+  },
+  "interface": {
+    "displayName": "VU Moodle",
+    "shortDescription": "Read courses, grades, deadlines, and files",
+    "longDescription": "Connects ChatGPT to the student's Vilnius University Moodle account with read-only tools for planning and daily study briefings.",
+    "developerName": "Jarvis Personal Core",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "What assignments are due this week?",
+      "Show quizzes closing this week.",
+      "Show my visible grades for this course.",
+      "What changed in this course since my last check?",
+      "Which activities does Moodle mark complete in this course?",
+      "Show new course announcements.",
+      "Plan today from my Moodle deadlines.",
+      "Build my seven-day Moodle study brief."
+    ]
+  }
+}

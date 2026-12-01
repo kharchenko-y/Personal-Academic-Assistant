@@ -1,0 +1,51 @@
+export function syntheticContextPackCandidates() {
+  return [
+    {
+      id: "assignment:networks-lab",
+      kind: "academic_assignment",
+      selectionPriority: 90,
+      state: { knowledge: "KNOWN", freshness: "FRESH", coverage: "COMPLETE" },
+      trust: "provider_fact",
+      authority: "provider_read_model",
+      provenance: [{ source: "synthetic:moodle", reference: "assignment-17" }],
+      conflicts: [],
+      content: { course: "Synthetic Networks", title: "Lab 2", dueUnix: 1_800_000_000 },
+    },
+    {
+      id: "schedule:room-change",
+      kind: "calendar_occurrence",
+      selectionPriority: 80,
+      state: { knowledge: "KNOWN", freshness: "STALE", coverage: "PARTIAL" },
+      trust: "last_known_provider_fact",
+      authority: "calendar_read_model",
+      provenance: [{ source: "synthetic:calendar", reference: "event-42" }],
+      conflicts: [],
+      content: { title: "Synthetic Seminar", room: "B-204" },
+    },
+    {
+      id: "course:unknown-materials",
+      kind: "course_material_status",
+      selectionPriority: 70,
+      state: { knowledge: "UNKNOWN", freshness: "UNKNOWN", coverage: "UNKNOWN" },
+      trust: "unknown",
+      authority: "none",
+      provenance: [{ source: "synthetic:moodle", reference: "course-9" }],
+      conflicts: [],
+      content: { course: "Synthetic Systems", materialsStatus: "UNKNOWN" },
+    },
+    {
+      id: "exam:conflicted-date",
+      kind: "academic_exam",
+      selectionPriority: 60,
+      state: { knowledge: "KNOWN", freshness: "FRESH", coverage: "COMPLETE" },
+      trust: "derived_conflict_view",
+      authority: "none",
+      provenance: [
+        { source: "synthetic:manual", reference: "exam-manual-1" },
+        { source: "synthetic:calendar", reference: "exam-calendar-1" },
+      ],
+      conflicts: [{ id: "conflict:exam-date", kind: "provider_disagreement", reviewRequired: true }],
+      content: { course: "Synthetic Algorithms", dates: ["2026-09-11", "2026-09-09"] },
+    },
+  ];
+}

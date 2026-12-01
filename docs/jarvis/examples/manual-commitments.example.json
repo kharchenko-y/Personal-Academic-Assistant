@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "commitments": [
+    {
+      "id": "example-required-resit",
+      "title": "Example resit",
+      "domain": "academic",
+      "kind": "resit",
+      "obligation": "required",
+      "status": "active",
+      "confirmedAt": "2026-09-01T12:00:00+03:00",
+      "startsAt": "2026-09-11T12:00:00+03:00",
+      "endsAt": "2026-09-11T13:30:00+03:00",
+      "timeZone": "Europe/Vilnius",
+      "courseName": "Example course",
+      "location": "Example room",
+      "sourceLabel": "user confirmed"
+    },
+    {
+      "id": "example-optional-event",
+      "title": "Example optional university event",
+      "domain": "academic",
+      "kind": "event",
+      "obligation": "optional",
+      "status": "active",
+      "confirmedAt": "2026-09-01T12:00:00+03:00",
+      "startsAt": "2026-09-12T10:00:00+03:00",
+      "endsAt": "2026-09-12T10:00:00+03:00",
+      "timeZone": "Europe/Vilnius",
+      "sourceLabel": "user confirmed"
+    }
+  ]
+}
