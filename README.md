@@ -1,15 +1,18 @@
 # Personal Academic Assistant
 
-Personal Academic Assistant builds a personal academic brief from sources that can be incomplete, stale or temporarily unavailable. It keeps the last verified observations and records what each refresh actually checked. I built it to answer a practical question before class: what needs my attention, and how current is the evidence?
+A local-first system for keeping track of university coursework, deadlines and updates from Moodle, Google Calendar and Gmail.
 
-This edition preserves the implementation and tests of an existing private operational project. It uses synthetic examples and excludes the private deployment, operational records and original repository history.
+The goal is to bring academic information into one place without relying on every source being available at the same time. When a refresh fails, the system retains previously verified observations and reports incomplete or stale coverage rather than assuming there is nothing new.
 
-## What it does
+## Features
 
-- Reads supported Moodle courses, assignments, submission states, quizzes and other academic records through a bounded read-only connector.
-- Ingests Google Calendar observations and selected Gmail evidence. Each source carries its own coverage and freshness, so a failed refresh cannot establish that an item is absent.
-- Builds academic and morning briefs from saved state. A read-only Academic Refresh MCP tool serves a bounded academic view.
-- Supports supervised refresh and recovery on Windows. The publisher verifies a SQLite snapshot before making it available to readers.
+- **Moodle:** read supported courses, assignments, submission states, quizzes and other academic records.
+- **Calendar and email:** collect calendar observations and selected academic email evidence.
+- **Academic briefs:** summarize upcoming deadlines, coursework and items requiring attention.
+- **Source freshness:** track what was checked, when it was checked and which sources are incomplete.
+- **Local persistence:** store events and rebuild SQLite projections through replay.
+- **MCP integration:** expose a read-only academic view to compatible clients.
+- **Supervised refresh:** support scheduled read-only refresh and recovery on Windows.
 
 ## Architecture
 
@@ -23,18 +26,27 @@ Moodle · Google Calendar · Gmail
               replay check   verified snapshot → Academic Refresh MCP
 ```
 
-The npm workspace uses JavaScript, Node.js 22, SQLite and the MCP SDK. `vu-moodle-connector/` implements the Moodle API boundary. `jarvis-core/` owns ingestion, replay, projections, publication and academic reads. The supervised Windows path also uses PowerShell.
+**Stack:** JavaScript, Node.js 22, SQLite, MCP SDK, PowerShell and GitHub Actions.
 
-## Try it locally
+| Component | Responsibility |
+| --- | --- |
+| `vu-moodle-connector/` | Moodle API access and read-only boundaries |
+| `jarvis-core/` | Ingestion, event replay, projections, publication and academic reads |
+| `examples/` | Reproducible offline example using synthetic academic data |
+| `scripts/` | Verification, refresh and deployment tooling |
 
-Use Node.js 22.23.2 or a later supported Node.js 22 release. Only the dependency install needs npm registry access. No provider account, token or personal database is needed for the example or verification.
+## Quick start
+
+Requires Node.js 22.23.2 or a later supported Node.js 22 release. The example runs without provider accounts, credentials or personal data.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 node examples/synthetic-academic-brief.mjs
 ```
 
-The example feeds a fictional course and assignment through Jarvis's ingestion, SQLite and brief renderer. It checks replay and removes its temporary database when it finishes. An excerpt from its output:
+The example runs a fictional course and assignment through the actual ingestion and reporting pipeline, verifies replay and removes its temporary database afterwards.
+
+Example output:
 
 ```text
 Synthetic fixture | Replay verified
@@ -46,15 +58,19 @@ Next dated items:
   - 16 Jan 2030, 12:00 | ASSIGNMENT | Synthetic Systems Course: Trace a failed refresh
 ```
 
-The academic records in the fixture were checked. The output still flags incomplete coverage because the fixture contains no calendar capability evidence.
+Coverage is marked incomplete because the fixture contains no calendar capability evidence. A successful read of one source does not establish the state of another.
 
-## Verify
+## Testing
+
+The [verification workflow](https://github.com/kharchenko-y/personal-academic-assistant/actions) runs automated checks and the synthetic example on Windows and Ubuntu.
+
+Run the suite locally with live provider access disabled:
 
 ```sh
 JARVIS_OPERATION_MODE=halt JARVIS_ALLOW_NETWORK=false npm run verify
 ```
 
-On Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 $env:JARVIS_OPERATION_MODE = 'halt'
@@ -62,17 +78,19 @@ $env:JARVIS_ALLOW_NETWORK = 'false'
 npm.cmd run verify
 ```
 
-Some tests start local loopback servers. The verification workflow runs this gate and the example on hosted Ubuntu and Windows. Tests that register a real Windows Scheduled Task require a separately authorized opt-in run.
+Selected tests and technical documentation:
 
 - [Replay and recovery](jarvis-core/test/replay.test.js)
 - [Snapshot publication and retention](jarvis-core/test/publication-store.test.js)
 - [Academic Refresh read boundary](jarvis-core/test/academic-refresh-mcp-boundary.test.js)
 - [Freshness rules](docs/jarvis/FRESHNESS_POLICY.md)
 
-## Security and limits
+Some tests use local loopback servers. Tests that register a real Windows Scheduled Task require a separately authorized opt-in run.
 
-Live operations have separate gates from local verification. Provider content is data and cannot grant permission. The MCP reader serves existing state without asking providers to refresh it. The system is designed for one operator. Provider permissions and coverage affect which academic facts it can report. The supervised scheduler path targets Windows.
+## Security and scope
 
-## Development
+Provider access is read-only and explicitly gated. The MCP reader serves existing state without initiating live refreshes. External content cannot grant permissions. Reported coverage depends on the permissions and availability of each source.
 
-I make the design and integration decisions for Jarvis. I use AI tools to explore designs, draft and review code, and develop regression tests. I verify changes against the source contracts and automated checks.
+The system is designed for a single operator; supervised scheduling currently targets Windows.
+
+This repository contains the public source edition of an existing personal project, with synthetic examples instead of private operational data and configuration. Development included AI-assisted design, implementation and testing.
