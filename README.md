@@ -1,6 +1,6 @@
-# Jarvis Personal Core
+# Personal Academic Assistant
 
-Jarvis builds a personal academic brief from sources that can be incomplete, stale or temporarily unavailable. It keeps the last verified observations and records what each refresh actually checked. I built it to answer a practical question before class: what needs my attention, and how current is the evidence?
+Personal Academic Assistant builds a personal academic brief from sources that can be incomplete, stale or temporarily unavailable. It keeps the last verified observations and records what each refresh actually checked. I built it to answer a practical question before class: what needs my attention, and how current is the evidence?
 
 This edition preserves the implementation and tests of an existing private operational project. It uses synthetic examples and excludes the private deployment, operational records and original repository history.
 
