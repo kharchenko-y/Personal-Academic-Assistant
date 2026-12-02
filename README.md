@@ -93,4 +93,4 @@ Provider access is read-only and explicitly gated. The MCP reader serves existin
 
 The system is designed for a single operator; supervised scheduling currently targets Windows.
 
-This repository contains the public source edition of an existing personal project, with synthetic examples instead of private operational data and configuration. Development included AI-assisted design, implementation and testing.
+## This repository contains the public source edition of an existing personal project, with synthetic examples instead of private operational data and configuration. Development included AI-assisted design, implementation and testing.
